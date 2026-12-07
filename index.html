@@ -22,7 +22,10 @@
     <button id="go">Throw the plane</button>
   </main>
   <div id="plane">✈️</div>
-  <script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const supabase = createClient('https://rokeensewesnqmlssnxd.supabase.co', 'sb_publishable_Wph4Icu6uR93PQJtgwfEcg_atKs92TZ');
+    supabase.from('planes').select('id').limit(1).then(({ error }) => console.log('Supabase:', error ? error.message : 'ok'));
     const plane = document.getElementById('plane');
     document.getElementById('go').onclick = () => { plane.classList.remove('fly'); void plane.offsetWidth; plane.classList.add('fly'); };
   </script>
